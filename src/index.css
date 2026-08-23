@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+    --font-display: 'Space Grotesk', 'Chakra Petch', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --accent-cyan: #00E5FF;
+    --accent-cyan-hover: #38BDF8;
+    --bg-dark: #0A0B0D;
+    --bg-surface: #0E0F12;
+    --text-primary: #E4E3E0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0A0B0D;
+    color: #E4E3E0;
+    overflow-x: hidden;
+  }
+
+  /* Monospace typography override */
+  .font-mono-data {
+    font-family: var(--font-mono);
+  }
+
+  .font-display-title {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom technical industrial scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0B0D;
+  border-left: 1px solid rgba(0, 229, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.4);
+  border-radius: 1px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00E5FF;
+}
+
+/* Technical Dashboard Grid Patterns */
+.bg-industrial-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+}
+
+.bg-industrial-dots {
+  background-size: 20px 20px;
+  background-image: radial-gradient(rgba(0, 229, 255, 0.15) 1px, transparent 1px);
+}
+
+.bg-data-grid {
+  background-size: 16px 16px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+/* Glowing Indicator FX */
+.glow-cyan {
+  box-shadow: 0 0 8px #00E5FF, 0 0 16px rgba(0, 229, 255, 0.4);
+}
+
+.glow-cyan-sm {
+  box-shadow: 0 0 6px rgba(0, 229, 255, 0.8);
+}
+
+/* Data grid border wrapper */
+.data-grid-border {
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  background-color: #0A0B0D;
+}
+
+/* Subtle scanline overlay */
+.scanline-overlay {
+  background: linear-gradient(
+    rgba(10, 11, 13, 0) 50%, 
+    rgba(0, 0, 0, 0.35) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+/* Pulse animation for telemetry status indicators */
+@keyframes telemetry-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+}
+
+.animate-telemetry-pulse {
+  animation: telemetry-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom subtle radar sweep */
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 10s linear infinite;
+}
+
